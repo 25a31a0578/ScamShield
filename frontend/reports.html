@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Reporting — ScamShield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="email-scanner.html">Email Scanner</a></li>
+        <li><a href="image-scanner.html">Screenshot Scanner</a></li>
+        <li><a href="reports.html" class="active">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Email Scam Reporting</h1>
+        <p>Keep a local record of suspicious emails inside ScamShield and access official cybercrime and phishing reporting resources.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="status-steps" aria-label="Reporting status distinction">
+          <div class="status-step-box">
+            <strong>1. Saved Inside ScamShield</strong>
+            <span>Stored in your local SQLite database for reference and tracking only.</span>
+          </div>
+          <div class="status-step-box">
+            <strong>2. Official Website Opened</strong>
+            <span>Opening an external portal below navigates you to the official service.</span>
+          </div>
+          <div class="status-step-box">
+            <strong>3. Official Complaint Submitted</strong>
+            <span>Completed only when you submit directly on that portal and receive confirmation.</span>
+          </div>
+        </div>
+
+        <div id="external-portal-notice" class="alert alert-info hidden" role="status"></div>
+
+        <div class="split-layout" style="margin-bottom:2rem;">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:1rem;">Save a Scam Report in ScamShield</h2>
+            <div id="reports-alert" class="alert alert-danger hidden" role="alert"></div>
+            <div id="report-scan-context" class="alert alert-info hidden"></div>
+
+            <form id="scam-report-form" novalidate>
+              <input type="hidden" id="report-scan-id" name="scan_id" />
+
+              <div class="form-group">
+                <label for="report-subject" class="form-label">Email Subject *</label>
+                <input
+                  type="text"
+                  id="report-subject"
+                  name="email_subject"
+                  class="form-input"
+                  placeholder="Enter the subject of the suspicious email"
+                  maxlength="300"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="report-sender" class="form-label">
+                  <span>Sender Email Address</span>
+                  <span class="label-hint">Optional</span>
+                </label>
+                <input
+                  type="email"
+                  id="report-sender"
+                  name="sender_email"
+                  class="form-input"
+                  placeholder="e.g., phishing@suspicious-domain.example"
+                  maxlength="254"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="report-reason" class="form-label">Email Description / Reason for Reporting *</label>
+                <textarea
+                  id="report-reason"
+                  name="report_reason"
+                  class="form-textarea"
+                  style="min-height:130px;"
+                  placeholder="Describe why this email appears fraudulent or suspicious..."
+                  maxlength="2000"
+                  required
+                ></textarea>
+              </div>
+
+              <button id="save-report-btn" type="submit" class="btn btn-primary btn-lg">Save Report in ScamShield</button>
+            </form>
+          </div>
+
+          <aside>
+            <h2 class="card-title" style="margin-bottom:0.85rem;">Official Reporting Resources</h2>
+            <div style="display:grid; gap:0.85rem;">
+              <div class="resource-card">
+                <div>
+                  <h3>Indian National Cyber Crime Reporting Portal</h3>
+                  <p>Official Government of India portal to submit a formal cybercrime complaint.</p>
+                </div>
+                <a
+                  href="https://cybercrime.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-official-portal="Indian National Cyber Crime Reporting Portal"
+                >Open cybercrime.gov.in &rarr;</a>
+              </div>
+
+              <div class="resource-card">
+                <div>
+                  <h3>Indian Cyber Fraud Helpline</h3>
+                  <p>Call immediately if you suffered financial loss from an online or email scam.</p>
+                </div>
+                <div class="helpline-number">1930</div>
+              </div>
+
+              <div class="resource-card">
+                <div>
+                  <h3>Google Phishing Reporting</h3>
+                  <p>Report suspicious phishing website links directly to Google Safe Browsing.</p>
+                </div>
+                <a
+                  href="https://safebrowsing.google.com/safebrowsing/report_phish/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-official-portal="Google Phishing Reporting"
+                >Report Phishing URL &rarr;</a>
+              </div>
+
+              <div class="resource-card">
+                <div>
+                  <h3>Gmail Phishing Guidance</h3>
+                  <p>Learn how to report phishing messages inside Gmail and secure your email account.</p>
+                </div>
+                <a
+                  href="https://support.google.com/mail/answer/8253"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-official-portal="Gmail Phishing Guidance"
+                >Read Gmail Guide &rarr;</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:1rem;">Saved ScamShield Reports</h2>
+          <div id="reports-empty" class="empty-state hidden">
+            <h3>No saved reports yet</h3>
+            <p>When you save a suspicious or dangerous email report, it will appear here with its local status.</p>
+          </div>
+          <div id="reports-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Sender</th>
+                  <th>Classification</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="reports-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="email-scanner.html">Email Scanner</a>
+        <a href="image-scanner.html">Screenshot Scanner</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ScamShield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="email-scanner.html">Email Scanner</a></li>
+        <li><a href="image-scanner.html">Screenshot Scanner</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <h1>Email Security Dashboard</h1>
+          <p>Live summary statistics and recent scan history stored in your local ScamShield SQLite database.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <a href="email-scanner.html" class="btn btn-primary">Scan Email</a>
+          <a href="image-scanner.html" class="btn btn-secondary">Scan Screenshot</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div id="ai-status-banner" class="alert alert-info hidden" role="status"></div>
+        <div id="dashboard-alert" class="alert alert-danger hidden" role="alert"></div>
+
+        <div class="grid-4" style="margin-bottom:1.75rem;">
+          <div class="stat-card">
+            <div class="stat-label">Total Email Scans</div>
+            <div id="stat-total" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-safe">
+            <div class="stat-label">Safe Emails (0–29)</div>
+            <div id="stat-safe" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-suspicious">
+            <div class="stat-label">Suspicious Emails (30–69)</div>
+            <div id="stat-suspicious" class="stat-value">0</div>
+          </div>
+          <div class="stat-card stat-dangerous">
+            <div class="stat-label">Dangerous Emails (70–100)</div>
+            <div id="stat-dangerous" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Email Scan History</h2>
+            <button id="refresh-dashboard-btn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+
+          <div id="dashboard-loading" class="loading-panel">
+            <span class="spinner spinner-dark" aria-hidden="true"></span>
+            <span>Loading scan history from database...</span>
+          </div>
+
+          <div id="dashboard-empty" class="empty-state hidden">
+            <h3>No email scans yet</h3>
+            <p>Scan a suspicious email text or screenshot to see your real scan history and statistics here.</p>
+            <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.6rem;">
+              <a href="email-scanner.html" class="btn btn-primary btn-sm">Scan Email Text</a>
+              <a href="image-scanner.html" class="btn btn-secondary btn-sm">Upload Screenshot</a>
+            </div>
+          </div>
+
+          <div id="history-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Sender</th>
+                  <th>Input</th>
+                  <th>Risk Level</th>
+                  <th>Score</th>
+                  <th>Scanned</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="email-scanner.html">Email Scanner</a>
+        <a href="image-scanner.html">Screenshot Scanner</a>
+        <a href="reports.html">Scam Reporting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Results — ScamShield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="email-scanner.html">Email Scanner</a></li>
+        <li><a href="image-scanner.html">Screenshot Scanner</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <h1>Email Analysis Results</h1>
+          <p>Detailed risk classification, red flag breakdown, and recommended safety actions.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <a href="email-scanner.html" class="btn btn-secondary">Scan Another Email</a>
+          <a id="report-this-email-btn" href="reports.html" class="btn btn-danger-outline">Report This Email</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div id="results-alert" class="alert alert-danger hidden" role="alert"></div>
+
+        <div id="results-loading" class="loading-panel">
+          <span class="spinner spinner-dark" aria-hidden="true"></span>
+          <span>Loading email analysis...</span>
+        </div>
+
+        <div id="results-empty" class="card empty-state hidden">
+          <h3>No scan selected</h3>
+          <p>Run an email text scan or upload an email screenshot to inspect detailed risk results.</p>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.6rem;">
+            <a href="email-scanner.html" class="btn btn-primary">Scan Email Text</a>
+            <a href="image-scanner.html" class="btn btn-secondary">Upload Screenshot</a>
+          </div>
+        </div>
+
+        <div id="results-content" class="hidden">
+          <div id="mock-provider-notice" class="alert alert-warning hidden" role="status"></div>
+          <div id="screenshot-disclaimer-notice" class="alert alert-warning hidden" role="status"></div>
+
+          <section id="risk-banner" class="risk-banner">
+            <div>
+              <span id="risk-level-badge" class="badge badge-safe">SAFE</span>
+              <h2 id="risk-heading">SAFE EMAIL</h2>
+              <p id="risk-summary"></p>
+              <div class="score-bar-track" style="max-width:460px;">
+                <div id="risk-score-bar" class="score-bar-fill score-bar-safe" style="width:0%;"></div>
+              </div>
+              <p id="heuristic-disclaimer" style="margin-top:0.65rem; font-size:0.8rem; color:var(--subtle);"></p>
+            </div>
+            <div class="score-circle">
+              <div id="risk-score-value" class="score-number">0</div>
+              <div class="score-denom">out of 100</div>
+            </div>
+          </section>
+
+          <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:0.65rem;">Why ScamShield Flagged This Email</h3>
+              <p id="risk-explanation" style="margin:0; color:var(--text);"></p>
+            </div>
+
+            <div class="card" style="background:var(--surface);">
+              <h3 class="card-title" style="margin-bottom:0.65rem;">Recommended Next Action</h3>
+              <p id="risk-recommendation" style="margin:0; color:var(--navy); font-weight:500;"></p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem;">
+            <h3 class="card-title" style="margin-bottom:0.9rem;">Detected Red Flags</h3>
+            <div id="red-flags-list" class="flag-list"></div>
+          </div>
+
+          <div id="url-analysis-card" class="card hidden" style="margin-bottom:1.25rem;">
+            <h3 class="card-title" style="margin-bottom:0.45rem;">Extracted URL Inspection</h3>
+            <p id="url-sb-note" style="margin:0 0 0.9rem; font-size:0.89rem; color:var(--muted);"></p>
+            <div id="url-analysis-list"></div>
+          </div>
+
+          <div id="extracted-email-card" class="card hidden" style="margin-bottom:1.25rem;">
+            <h3 class="card-title" style="margin-bottom:0.55rem;">Text Extracted from Screenshot</h3>
+            <div id="extracted-email-body" class="extracted-box"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:0.9rem;">Scan Details</h3>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <strong>Sender Address</strong>
+                <span id="meta-sender">—</span>
+              </div>
+              <div class="meta-item">
+                <strong>Email Subject</strong>
+                <span id="meta-subject">—</span>
+              </div>
+              <div class="meta-item">
+                <strong>Input Type</strong>
+                <span id="meta-input-type">—</span>
+              </div>
+              <div class="meta-item">
+                <strong>Analysis Provider</strong>
+                <span id="meta-source">—</span>
+              </div>
+              <div class="meta-item">
+                <strong>Scanned At</strong>
+                <span id="meta-date">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="email-scanner.html">Email Scanner</a>
+        <a href="reports.html">Scam Reporting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

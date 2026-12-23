@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Text Scanner — ScamShield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="email-scanner.html" class="active">Email Scanner</a></li>
+        <li><a href="image-scanner.html">Screenshot Scanner</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>AI Email Text Scanner</h1>
+        <p>Paste the contents of a suspicious email below. ScamShield checks phishing signs, sender mismatch, urgent threats, payment/OTP requests, and embedded links without ever opening them.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div class="card">
+          <div id="ai-status-banner" class="alert alert-info hidden" role="status"></div>
+          <div id="scanner-alert" class="alert alert-danger hidden" role="alert"></div>
+
+          <div class="form-helper-row">
+            <span><strong>Quick demo fill:</strong></span>
+            <button id="sample-phishing-btn" type="button" class="btn btn-secondary btn-sm">Load Sample Phishing Email</button>
+            <button id="sample-legit-btn" type="button" class="btn btn-secondary btn-sm">Load Sample Normal Email</button>
+          </div>
+
+          <form id="email-scan-form" novalidate>
+            <div class="form-group">
+              <label for="sender-email" class="form-label">
+                <span>Sender Email Address</span>
+                <span class="label-hint">Optional</span>
+              </label>
+              <input
+                type="email"
+                id="sender-email"
+                name="sender_email"
+                class="form-input"
+                placeholder="e.g., alerts@example-bank-verify.com"
+                maxlength="254"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email-subject" class="form-label">
+                <span>Email Subject</span>
+                <span class="label-hint">Optional</span>
+              </label>
+              <input
+                type="text"
+                id="email-subject"
+                name="email_subject"
+                class="form-input"
+                placeholder="e.g., Urgent: Verify your account within 24 hours"
+                maxlength="300"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email-body" class="form-label">
+                <span>Email Body *</span>
+                <span id="body-char-count" class="label-hint">0 / 50,000 chars</span>
+              </label>
+              <textarea
+                id="email-body"
+                name="email_body"
+                class="form-textarea"
+                placeholder="Paste the full text of the suspicious email here..."
+                maxlength="50000"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button id="scan-email-btn" type="submit" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+                SCAN EMAIL
+              </button>
+              <button id="clear-email-btn" type="button" class="btn btn-secondary btn-lg">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <aside style="display:grid; gap:1.25rem;">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:0.85rem;">What ScamShield Checks</h2>
+            <ul class="checklist">
+              <li>Phishing attempts and social engineering tactics</li>
+              <li>Suspicious or mismatched sender addresses</li>
+              <li>Fake bank, university, or brand impersonation</li>
+              <li>Suspicious URLs (checked safely without visiting)</li>
+              <li>Requests for passwords, PINs, or OTPs</li>
+              <li>Fraudulent payment or fee requests</li>
+              <li>Fake rewards, lotteries, or giveaways</li>
+              <li>Urgent, fearful, or threatening language</li>
+              <li>Suspicious account verification prompts</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background:var(--surface);">
+            <h2 class="card-title" style="margin-bottom:0.55rem;">Safety Note</h2>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+              Avoid pasting real passwords, bank PINs, or private OTP codes into any tool.
+              All submitted email text is treated as untrusted data and analysed safely.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="image-scanner.html">Screenshot Scanner</a>
+        <a href="reports.html">Scam Reporting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

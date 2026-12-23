@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Screenshot Scanner — ScamShield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="email-scanner.html">Email Scanner</a></li>
+        <li><a href="image-scanner.html" class="active">Screenshot Scanner</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Email Screenshot Analysis</h1>
+        <p>Upload a screenshot of a suspicious email (PNG, JPG, or JPEG). Google Gemini extracts visible sender details, text, links, and branding cues to assess potential scam risks.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div class="card">
+          <div id="ai-status-banner" class="alert alert-info hidden" role="status"></div>
+          <div id="image-alert" class="alert alert-danger hidden" role="alert"></div>
+
+          <input id="image-file-input" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" class="hidden" />
+
+          <div id="image-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload email screenshot">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3>Drag and drop your email screenshot here</h3>
+            <p>Supports PNG, JPG, and JPEG up to 5 MB</p>
+            <button id="select-image-btn" type="button" class="btn btn-secondary">Choose Screenshot</button>
+          </div>
+
+          <div id="image-preview-container" class="preview-box hidden">
+            <img id="image-preview" alt="Uploaded email screenshot preview" />
+            <div class="preview-meta">
+              <span id="image-file-info">Selected file</span>
+              <button id="remove-image-btn" type="button" class="btn btn-danger-outline btn-sm">Remove Image</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="scan-image-btn" type="button" class="btn btn-primary btn-lg" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+              </svg>
+              SCAN SCREENSHOT
+            </button>
+          </div>
+        </div>
+
+        <aside style="display:grid; gap:1.25rem;">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:0.85rem;">Tips for Better Results</h2>
+            <ul class="checklist">
+              <li>Capture the sender address, subject line, and body clearly.</li>
+              <li>Ensure links and payment instructions are readable.</li>
+              <li>Avoid blurry crops or unrelated background windows.</li>
+              <li>Only upload email screenshots (no SMS or chat screenshots).</li>
+            </ul>
+          </div>
+
+          <div class="alert alert-warning" style="margin-bottom:0;">
+            <div>
+              <strong>Important Limitation:</strong><br />
+              A screenshot cannot independently prove that an email is authentic or verify hidden headers such as SPF/DKIM. ScamShield separates visible warning indicators from verified evidence.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="email-scanner.html">Email Scanner</a>
+        <a href="reports.html">Scam Reporting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

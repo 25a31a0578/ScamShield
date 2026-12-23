@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield — AI Email Scam Detection &amp; Analysis</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="ScamShield Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>ScamShield</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="email-scanner.html">Email Scanner</a></li>
+        <li><a href="image-scanner.html">Screenshot Scanner</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+            </svg>
+            Dedicated Email Security Platform
+          </div>
+          <h1>Spot Phishing &amp; Scam Emails Before You Click</h1>
+          <p class="lead">
+            ScamShield uses Google Gemini AI and safe URL inspection to examine suspicious email text
+            and email screenshots, explaining every red flag in plain language so everyday users can act safely.
+          </p>
+          <div class="hero-actions">
+            <a href="email-scanner.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              Scan Email
+            </a>
+            <a href="image-scanner.html" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+              </svg>
+              Upload Email Screenshot
+            </a>
+          </div>
+          <div class="hero-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            ScamShield never opens or visits suspicious links found inside emails.
+          </div>
+        </div>
+
+        <aside class="hero-preview-card" aria-label="Example risk explanation layout">
+          <div class="preview-header">
+            <span class="preview-label">Illustrative Output Layout</span>
+            <span class="badge badge-dangerous">Dangerous</span>
+          </div>
+          <div class="preview-score-row">
+            <span class="preview-score-title">Heuristic Risk Score</span>
+            <strong style="color:var(--dangerous); font-size:1.3rem;">87 / 100</strong>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill score-bar-dangerous" style="width: 87%;"></div>
+          </div>
+          <ul class="preview-list">
+            <li>
+              <span class="dot dot-dangerous"></span>
+              <span><strong>Sender mismatch:</strong> Address does not align with the organisation claimed in the email.</span>
+            </li>
+            <li>
+              <span class="dot dot-dangerous"></span>
+              <span><strong>Urgent threat:</strong> Pressures the reader to verify within 24 hours.</span>
+            </li>
+            <li>
+              <span class="dot dot-suspicious"></span>
+              <span><strong>Suspicious link:</strong> Extracted and inspected safely without opening it.</span>
+            </li>
+          </ul>
+          <p style="margin:0.85rem 0 0; font-size:0.78rem; color:var(--subtle);">
+            Example shown for illustration only. Live scans evaluate only the email you submit.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Four Focused Email Security Features</h2>
+        <p class="section-subtitle">
+          Built exclusively to help students, working professionals, and everyday users stay safe from email scams.
+        </p>
+        <div class="grid-4">
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+              </svg>
+            </div>
+            <h3>AI Email Text Scanner</h3>
+            <p>Paste sender, subject, and body text to check for phishing, impersonation, OTP requests, fake offers, and suspicious links.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+              </svg>
+            </div>
+            <h3>Email Screenshot Analysis</h3>
+            <p>Upload PNG, JPG, or JPEG screenshots so Gemini vision extracts visible details and flags suspicious indicators.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3>Clear Risk Explanations</h3>
+            <p>Every scan explains Safe (0–29), Suspicious (30–69), or Dangerous (70–100) ratings with specific red flags and next steps.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+            </div>
+            <h3>Email Scam Reporting</h3>
+            <p>Save suspicious emails in ScamShield and jump directly to official cybercrime and phishing reporting portals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three straightforward steps from suspicious email to clear action.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-number">1</span>
+            <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">Submit the Email</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+              Paste the suspicious email text or upload a screenshot. Only email content is accepted and analysed.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-number">2</span>
+            <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">AI &amp; Safe URL Inspection</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+              The Flask backend inspects URLs statically (plus Google Safe Browsing when configured) and sends untrusted email data to Google Gemini.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-number">3</span>
+            <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">Review &amp; Report Safely</h3>
+            <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+              Read plain-language explanations of every red flag, follow recommended actions, and save or report scams using official resources.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 ScamShield &mdash; AI-Powered Email Security Platform</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="email-scanner.html">Email Scanner</a>
+        <a href="image-scanner.html">Screenshot Scanner</a>
+        <a href="reports.html">Scam Reporting</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
